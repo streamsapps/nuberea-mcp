@@ -65,6 +65,60 @@ NuBerea MCP uses token-based authentication with refresh tokens to maintain secu
 
 ---
 
+# Use NuBerea in Claude on the web
+
+Connect NuBerea to use its Bible study tools inside Claude conversations.
+Signing into the NuBerea website with your Claude account does not install this
+connector; start the connection from Claude instead. These steps add a custom
+connector, not an Anthropic-reviewed directory listing.
+
+1. Open [Claude's Connectors page](https://claude.ai/customize/connectors).
+   Claude may open a page named **Plugins**.
+2. Choose **Add**, then **Add custom connector**.
+3. Enter **`https://mcp.nuberea.com/mcp`** as the server URL, including `/mcp`,
+   then choose **Continue**.
+4. Name it **NuBerea**. Keep **OAuth** as the sign-in method and
+   **Automatic registration (DCR)** as the OAuth client, then choose **Add**.
+   You do not need to enter a client ID or secret.
+5. Complete NuBerea sign-in in the browser window Claude opens. Review any
+   permissions before continuing. You should return to Claude and see
+   **Connected**.
+6. In a Claude chat, open **+ > Plugins > Connectors** and enable **NuBerea**.
+   Some versions show **Connectors** directly under **+**. Review tool requests;
+   choose **Allow once** to approve a single lookup.
+
+Claude may warn that a custom connector has not been verified by Anthropic.
+Only connect servers you trust. On Team or Enterprise, an organization owner
+may need to add the connector first.
+
+### Try a Bible lookup
+
+> Use NuBerea to retrieve John 1:1 from the KJV. Show the verse and identify the edition and source.
+
+Original-language and advanced research tools require **NuBerea Plus**, separate
+from your Claude plan. With Plus, try:
+
+> Use NuBerea to examine John 1:1 in Greek and explain its wording, citing the text and lexical sources you use.
+
+### If something does not appear
+
+* **NuBerea is missing from a chat:** Check that it is connected in Plugins and
+  enabled in that conversation.
+* **An embedded study result does not display, but the tool call succeeds:**
+  Ask Claude to show the returned result as plain text with its source.
+* **The tool call fails:** Reconnect or try again rather than relying on an
+  answer from memory.
+
+**Continue with Claude**, when offered on NuBerea's sign-in page, is a login
+option, not a way to install the connector. The streamlined directory connection
+is a separate release and review process. You do not need it for the custom
+setup above.
+
+For Claude's current setup instructions, see
+[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+
+---
+
 # Claude Code plugin
 
 If you use **Claude Code**, NuBerea ships as a first-class plugin.
