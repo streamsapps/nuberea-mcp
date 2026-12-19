@@ -1,9 +1,10 @@
 # Contributing
 
-This repository publishes NuBerea as both:
+This repository publishes NuBerea as:
 
 * an MCP server definition via `server.json`
 * a Claude Code marketplace with the NuBerea plugin under `plugins/nuberea`
+* a ChatGPT plugin packaged from `chatgpt/`
 
 ## Repository layout
 
@@ -54,6 +55,41 @@ When changing marketplace or plugin metadata, keep these files aligned:
 * `.claude-plugin/marketplace.json` and `plugins/nuberea/.claude-plugin/plugin.json`
 
 Use SPDX identifiers in manifest `license` fields. This repository is licensed as `Apache-2.0`.
+
+## ChatGPT submission
+
+Update the version, listing, release notes and test cases in
+[`chatgpt/.codex-plugin/plugin.json`](chatgpt/.codex-plugin/plugin.json).
+Keep the package name stable. The existing OpenAI app manages OAuth;
+[`chatgpt/.mcp.json`](chatgpt/.mcp.json) only declares the production MCP URL.
+
+Commit the changes first. From the repository root, build the ZIP from the
+committed files only (requires Git and Node.js):
+
+```bash
+version=$(git show HEAD:chatgpt/.codex-plugin/plugin.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')
+git -C chatgpt archive --format=zip -o "../../NuBerea-ChatGPT-$version.zip" HEAD \
+  .codex-plugin/plugin.json .mcp.json assets/icon.png assets/logo.png
+```
+
+The ZIP is written next to the repository. Record the commit with each
+submission so the same package can be rebuilt.
+
+1. In OpenAI Platform, open NuBerea → **MCP → Reconnect**. Use **Reviewer sign-in**
+   with the dedicated Plus account, never a personal or tenant account.
+2. Wait for a fresh scan. OpenAI discovers tools from the connected account,
+   not the ZIP. Deleting a draft does not clear the previous scan. Compare
+   the tool names with the [public built-in catalog](https://mcp.nuberea.com/tools)
+   fetched without authentication. For 1.1.1 the Plus scan matched all 20
+   built-ins. Stop on any mismatch or tenant-specific tool.
+3. Upload the ZIP under **Metadata & skills**. Recheck the draft's MCP tool
+   list and run the five positive and three negative cases before submitting.
+   In OpenAI's private review information, use
+   `https://auth.nuberea.com/authorize/reviewer` for **Login URL**, not a
+   temporary OAuth request link. Reviewers can sign in there, then choose
+   **Connect** in ChatGPT in the same browser within 10 minutes and confirm
+   **Connect reviewer account**. Enter test credentials only in the private
+   form, never in this public repository, the ZIP, or a recording.
 
 ## Releasing
 
