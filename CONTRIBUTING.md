@@ -76,11 +76,12 @@ The ZIP is written next to the repository. Record the commit with each
 submission so the same package can be rebuilt.
 
 1. In OpenAI Platform, open NuBerea → **MCP → Reconnect**. Use **Reviewer sign-in**
-   with the dedicated standard account, never a personal or tenant account.
+   with the dedicated Plus account, never a personal or tenant account.
 2. Wait for a fresh scan. OpenAI discovers tools from the connected account,
-   not the ZIP. Deleting a draft does not clear the previous scan. Stop unless
-   the scan lists exactly `bible_get`, `bible_list_books`, `search_text`,
-   `parallel_passages_find` and `parallel_passages_get`.
+   not the ZIP. Deleting a draft does not clear the previous scan. Compare
+   the tool names with the [public built-in catalog](https://mcp.nuberea.com/tools)
+   fetched without authentication. For 1.1.1 the Plus scan matched all 20
+   built-ins. Stop on any mismatch or tenant-specific tool.
 3. Upload the ZIP under **Metadata & skills**. Recheck the draft's MCP tool
    list and run the five positive and three negative cases before submitting.
    Enter test credentials only in OpenAI's private review information, never
