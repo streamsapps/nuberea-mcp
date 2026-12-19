@@ -65,6 +65,18 @@ NuBerea MCP uses token-based authentication with refresh tokens to maintain secu
 
 ---
 
+# Use NuBerea in Claude on the web
+
+1. Open [Claude's Connectors](https://claude.ai/customize/connectors) and choose **Add → Add custom connector**.
+2. Enter **`https://mcp.nuberea.com/mcp`** and choose **Continue**.
+3. Name it **NuBerea**, select **OAuth → Automatic registration (DCR)**, and choose **Add**.
+4. Sign in to NuBerea and return to Claude.
+5. In a chat, open **+ → Plugins → Connectors** and enable **NuBerea**.
+
+[Claude's setup guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) covers permissions and troubleshooting.
+
+---
+
 # Claude Code plugin
 
 If you use **Claude Code**, NuBerea ships as a first-class plugin.
