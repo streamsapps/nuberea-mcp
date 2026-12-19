@@ -84,8 +84,12 @@ submission so the same package can be rebuilt.
    built-ins. Stop on any mismatch or tenant-specific tool.
 3. Upload the ZIP under **Metadata & skills**. Recheck the draft's MCP tool
    list and run the five positive and three negative cases before submitting.
-   Enter test credentials only in OpenAI's private review information, never
-   in this public repository, the ZIP, or a recording.
+   In OpenAI's private review information, use
+   `https://auth.nuberea.com/authorize/reviewer` for **Login URL**, not a
+   temporary OAuth request link. Reviewers can sign in there, then choose
+   **Connect** in ChatGPT in the same browser within 10 minutes and confirm
+   **Connect reviewer account**. Enter test credentials only in the private
+   form, never in this public repository, the ZIP, or a recording.
 
 ## Releasing
 
