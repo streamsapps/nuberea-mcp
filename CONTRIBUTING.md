@@ -60,21 +60,41 @@ Use SPDX identifiers in manifest `license` fields. This repository is licensed a
 
 ## Claude directory submission
 
-Submit only `plugins/nuberea`, not the repository root. The root also contains
-the ChatGPT integration, release workflow, and a separate CLI-based
-data-connector registration skill; these are not part of the Claude directory
-package. The marketplace points to the same isolated plugin folder.
+The source package on `main` is `plugins/nuberea`. The repository root on
+`main` also contains the ChatGPT integration, release workflow, and a separate
+CLI-based data-connector registration skill; these are not part of the Claude
+directory package. The marketplace points to the isolated plugin folder.
 
-In the existing submission's **Source** step, use:
+The original Claude directory submission already tracks this repository at the
+root. Its repository and plugin path cannot be edited in place, but its tracked
+branch can. Preserve that submission and its `nuberea` identity by using:
 
 * **Repository:** `https://github.com/streamsapps/nuberea-mcp`
-* **Plugin path:** `plugins/nuberea`
-* **Branch or tag:** leave empty to follow `main` after merging, or select the
-  fix branch while validating it before merge.
+* **Plugin path:** repository root (unchanged)
+* **Tracked branch or tag:** `claude-directory`
 
-Choose **Re-validate** after updating the source. A validation result applies
-only to the commit it read. Local CLI validation checks the manifest, not all
-directory policy checks or listing ownership.
+The `claude-directory` branch is generated from `plugins/nuberea` with Git
+subtree. It contains only the plugin manifest, README, and listing icon at the
+root, so the existing submission finds `.claude-plugin/plugin.json` without
+scanning the unrelated integrations. Do not merge this publication branch into
+`main` or edit it directly.
+
+After merging a package update into `main`, publish from a clean, up-to-date
+`main` checkout:
+
+```bash
+claude plugin validate ./plugins/nuberea --strict
+git subtree push --prefix=plugins/nuberea origin claude-directory
+```
+
+This publishes only the package subtree, without force-pushing or changing
+`main`. Update the plugin version when releasing package changes.
+
+A paid Claude account with management access must update the original
+submission's tracked branch in **Settings** and return to **Review** to submit
+the latest version. A rejected submission does not automatically resume scanning
+when commits are pushed. Check the resulting scan before claiming approval;
+local CLI validation does not cover every directory policy or ownership check.
 
 Keep the submitted folder limited to its manifest, README, and listing icon. The manifest
 declares a remote HTTPS MCP server and privacy/support/terms URLs, with no local
