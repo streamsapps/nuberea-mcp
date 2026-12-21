@@ -84,7 +84,15 @@ If you use **Claude Code**, NuBerea ships as a first-class plugin.
 This repository follows Claude Code's marketplace layout:
 
 * `.claude-plugin/marketplace.json` defines the marketplace catalog.
-* `.claude-plugin/plugin.json` defines the NuBerea plugin.
+* `plugins/nuberea/.claude-plugin/plugin.json` defines the NuBerea plugin.
+* `plugins/nuberea/` is the self-contained Claude directory submission package.
+  ChatGPT assets and the separate CLI-based data-connector registration skill
+  remain outside it.
+
+For directory review, submit this repository with **Plugin path** set to
+`plugins/nuberea`, not the repository root. See
+[Claude directory submission](CONTRIBUTING.md#claude-directory-submission) for
+validation and existing-listing ownership guidance.
 
 ## Install
 

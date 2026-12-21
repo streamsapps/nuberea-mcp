@@ -17,10 +17,12 @@ Key files and directories:
 
 ## Local validation
 
-Before opening a change, validate the Claude marketplace from the repository root:
+Before opening a change, validate both the Claude marketplace and the submitted
+plugin from the repository root:
 
 ```bash
 claude plugin validate .
+claude plugin validate ./plugins/nuberea --strict
 ```
 
 If you want to test the marketplace from a local clone, add and install it locally:
@@ -55,6 +57,46 @@ When changing marketplace or plugin metadata, keep these files aligned:
 * `.claude-plugin/marketplace.json` and `plugins/nuberea/.claude-plugin/plugin.json`
 
 Use SPDX identifiers in manifest `license` fields. This repository is licensed as `Apache-2.0`.
+
+## Claude directory submission
+
+Submit only `plugins/nuberea`, not the repository root. The root also contains
+the ChatGPT integration, release workflow, and a separate CLI-based
+data-connector registration skill; these are not part of the Claude directory
+package. The marketplace points to the same isolated plugin folder.
+
+In the existing submission's **Source** step, use:
+
+* **Repository:** `https://github.com/streamsapps/nuberea-mcp`
+* **Plugin path:** `plugins/nuberea`
+* **Branch or tag:** leave empty to follow `main` after merging, or select the
+  fix branch while validating it before merge.
+
+Choose **Re-validate** after updating the source. A validation result applies
+only to the commit it read. Local CLI validation checks the manifest, not all
+directory policy checks or listing ownership.
+
+Keep the submitted folder limited to its manifest, README, and listing icon. The manifest
+declares a remote HTTPS MCP server and privacy/support/terms URLs, with no local
+commands, hooks, scripts, or package dependencies. The listing icon is the
+production 512-pixel NuBerea PNG, declared by the manifest; do not reference it
+from commands or code blocks. Keep ChatGPT's images and configuration in
+`chatgpt/` unchanged.
+
+If `NAME_CONFUSABLE` says `nuberea` matches
+`streamsapps/nuberea-mcp` but is "not yours", do not rename the plugin merely
+to bypass the finding. Open the existing submission in the Claude organization
+that owns it. If this was an earlier Claude Console submission, follow
+[Anthropic's migration guidance](https://claude.com/docs/directory/publish#move-an-earlier-submission-to-the-developer-portal).
+If the portal still assigns the listing to another organization, contact
+directory@anthropic.com with the repository URL, the existing listing, and the
+validation finding to request ownership correction. A repository change cannot
+transfer that listing. Do not create a duplicate submission to evade the conflict.
+
+The public Claude sign-in app approval is separate from plugin and MCP connector
+directory review. Do not treat successful sign-in or local validation as directory
+approval. See [the submission guide](https://claude.com/docs/plugins/submit) and
+[pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist).
 
 ## ChatGPT submission
 
@@ -98,7 +140,8 @@ NuBerea is published to the MCP Registry as `com.streamsapps/nuberea`.
 Publishing is automated via GitHub Actions. To release a new version:
 
 1. Update `server.json` if needed.
-2. Validate the Claude marketplace with `claude plugin validate .`.
+2. Validate the Claude marketplace with `claude plugin validate .` and the
+   submitted package with `claude plugin validate ./plugins/nuberea --strict`.
 3. Tag and push the release:
 
 ```bash
