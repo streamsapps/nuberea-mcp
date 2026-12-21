@@ -1,6 +1,6 @@
 {
   "name": "nuberea",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "AI-powered Bible study assistant with integrated Greek and Hebrew lexicons, morphologically tagged biblical texts, cross-references, and theological concepts for interpreting Scripture responsibly.",
   "author": {
     "name": "Streams, LLC",
@@ -18,7 +18,11 @@
     "theology",
     "biblical-studies"
   ],
-  "icon": "https://nuberea.com/android-chrome-512x512.png",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://nuberea.com/docs/mcp/",
+  "supportUrl": "https://nuberea.com/support",
+  "privacyPolicyUrl": "https://nuberea.com/privacy",
+  "termsOfServiceUrl": "https://nuberea.com/terms",
   "mcpServers": {
     "nuberea": {
       "type": "http",
