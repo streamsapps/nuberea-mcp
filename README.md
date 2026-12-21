@@ -89,10 +89,13 @@ This repository follows Claude Code's marketplace layout:
   ChatGPT assets and the separate CLI-based data-connector registration skill
   remain outside it.
 
-For directory review, submit this repository with **Plugin path** set to
-`plugins/nuberea`, not the repository root. See
+The original directory submission tracks this repository's root. Keep that
+submission and set its tracked branch to
+[`claude-directory`](https://github.com/streamsapps/nuberea-mcp/tree/claude-directory),
+which publishes only the plugin package at the root. Do not point that
+root-based submission at `main`, which also contains other integrations. See
 [Claude directory submission](CONTRIBUTING.md#claude-directory-submission) for
-validation and existing-listing ownership guidance.
+validation, publishing, and existing-listing ownership guidance.
 
 ## Install
 
