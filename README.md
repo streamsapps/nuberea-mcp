@@ -33,7 +33,7 @@ Full documentation: [https://nuberea.com/docs/mcp/](https://nuberea.com/docs/mcp
 
 # Quick Start (any MCP client)
 
-This is the universal path for ChatGPT, Cursor, Claude Desktop, custom agents, and any other MCP-compatible client.
+This is the path for Cursor, custom agents, and any other MCP-compatible client. In Claude or ChatGPT, add the plugin instead: see [Claude](#use-nuberea-in-claude) or [ChatGPT](#use-nuberea-in-chatgpt).
 
 ### 1. Create an account
 
@@ -65,15 +65,23 @@ NuBerea MCP uses token-based authentication with refresh tokens to maintain secu
 
 ---
 
-# Use NuBerea in Claude on the web
+# Use NuBerea in Claude
 
-1. Open [Claude's Connectors](https://claude.ai/customize/connectors) and choose **Add → Add custom connector**.
-2. Enter **`https://mcp.nuberea.com/mcp`** and choose **Continue**.
-3. Name it **NuBerea**, select **OAuth → Automatic registration (DCR)**, and choose **Add**.
-4. Sign in to NuBerea and return to Claude.
-5. In a chat, open **+ → Plugins → Connectors** and enable **NuBerea**.
+1. Open [NuBerea in Claude's plugin directory](https://claude.ai/customize/plugins/id/713d2414-7a3d-4f1f-ac8c-ef07c96c392c%40anthropic-plugin-directory) and choose **Add**.
+2. Sign in to NuBerea when Claude asks, then return to Claude.
+3. In a chat, open **+** and turn on **NuBerea**.
 
-[Claude's setup guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) covers permissions and troubleshooting.
+The [setup guide](https://nuberea.com/articles/use-nuberea-in-claude/) covers plans and troubleshooting. If you added NuBerea earlier as a custom connector, remove that connector so Claude does not see the tools twice.
+
+---
+
+# Use NuBerea in ChatGPT
+
+1. Open [NuBerea in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_696ed1161b748191b52948d26d1d3293?open_in_app) and choose **Install plugin**.
+2. Choose **Connect** if ChatGPT asks, then sign in to NuBerea.
+3. In a chat, type **@** and choose **NuBerea**.
+
+The [setup guide](https://nuberea.com/articles/use-nuberea-in-chatgpt/) covers workspaces, Codex, and troubleshooting.
 
 ---
 
@@ -99,18 +107,28 @@ validation, publishing, and existing-listing ownership guidance.
 
 ## Install
 
-Choose one of the marketplace sources below. The **Anthropic Community marketplace** is recommended for most users; use the **GitHub** source if you want preview builds direct from this repo.
+If you added NuBerea in Claude, Claude Code syncs it the next time you start a session signed in to the same Claude account. Syncing needs Claude Code 2.1.273 or later.
 
-| | Anthropic Community (recommended) | GitHub (this repo) |
-|---|---|---|
-| **Add marketplace** | `claude plugin marketplace add anthropics/claude-plugins-community` | `claude plugin marketplace add streamsapps/nuberea-mcp` |
-| **Install** | `claude plugin install nuberea@claude-community` | `claude plugin install nuberea@nuberea` |
-| **Update** | `claude plugin marketplace update claude-community`<br>`claude plugin update nuberea@claude-community` | `claude plugin marketplace update nuberea`<br>`claude plugin update nuberea@nuberea` |
-| **Uninstall** | `claude plugin uninstall nuberea@claude-community`<br>`claude plugin marketplace remove claude-community` | `claude plugin uninstall nuberea@nuberea`<br>`claude plugin marketplace remove nuberea` |
+To install it in Claude Code directly, use this repository's marketplace:
+
+| | Command |
+|---|---|
+| **Add marketplace** | `claude plugin marketplace add streamsapps/nuberea-mcp` |
+| **Install** | `claude plugin install nuberea@nuberea` |
+| **Update** | `claude plugin marketplace update nuberea`<br>`claude plugin update nuberea@nuberea` |
+| **Uninstall** | `claude plugin uninstall nuberea@nuberea`<br>`claude plugin marketplace remove nuberea` |
 
 > To scope a marketplace to a single repository instead of your user profile, append `--scope project` to the `marketplace add` command.
 
-Restart Claude Code after updating so the new plugin version is loaded.
+After installing or updating, run `/reload-plugins` or restart Claude Code to load the plugin.
+
+### Moving from Anthropic's community marketplace
+
+Anthropic has [deprecated its community marketplace](https://github.com/anthropics/claude-plugins-community), and plugins installed from it may stop loading. Remove that copy, then install NuBerea as above:
+
+```bash
+claude plugin uninstall nuberea@claude-community
+```
 
 ## Use
 
